@@ -1,21 +1,18 @@
 const myEvery = (arr, callback) => {
   for (const value of arr) {
-    if (callback) return false;
+    if (!callback(value)) return false;
   }
   return true;
 };
 
-const sortUsersBy = (users, sortingCallback) => {
-  return [...users].sort(sortingCallback());
-};
+const sortUsersBy = (users, sortingCallback) =>
+  [...users].sort(sortingCallback);
 
-const logEachName = (names) => {
-  return names.forEach(console.log());
-};
+const logEachName = (names) =>
+  names.forEach((name, index, arr) => console.log(name, index, arr));
 
-const logEachUserBio = (users) => {
-  return users.forEach(console.log(users.bio));
-};
+const logEachUserBio = (users) =>
+  users.forEach((user) => console.log(user.bio));
 
 module.exports = {
   myEvery,
